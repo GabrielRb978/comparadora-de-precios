@@ -11,7 +11,7 @@ export const useExchangeRate = () => {
       setLoading(true);
       setError(null);
 
-      const response = await fetch('https://dolarapi.com/v1/dolares/oficial');
+      const response = await fetch('https://api.bluelytics.com.ar/v2/latest');
       
       if (!response.ok) {
         throw new Error('Error al obtener el tipo de cambio');

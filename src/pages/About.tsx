@@ -44,12 +44,12 @@ export default function About() {
     {
       name: "MercadoLibre API",
       description: "Precios de productos, categorías y búsqueda en tiempo real",
-      url: "https://developers.mercadolibre.com.ar"
+      url: "https://api.mercadolibre.com/sites/MLA/search?q=r"
     },
     {
       name: "DolarApi",
       description: "Cotización del dólar oficial y blue actualizada cada 10 minutos",
-      url: "https://dolarapi.com"
+      url: "https://api.bluelytics.com.ar/v2/latest"
     },
     {
       name: "Bancos Argentinos",

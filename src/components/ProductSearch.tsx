@@ -104,6 +104,7 @@ export function ProductSearch({ onProductSelect }: ProductSearchProps) {
 
       <AnimatePresence mode="wait">
         <motion.div
+        id="productos"
           key={`${selectedCategory}-${searchQuery}`}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

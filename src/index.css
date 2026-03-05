@@ -1,0 +1,211 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+==========================================================================
+【AI HANDOVER NOTE】
+1. DESIGN PHILOSOPHY:
+   - Financial Trust & Clarity: Diseño centrado en la confianza financiera para usuarios argentinos que comparan precios y préstamos
+   - Data-First Interface: Prioridad a la legibilidad de números, tasas de interés y comparaciones de precios
+   - Blue Financial Identity: Fondo azul solicitado evocando instituciones bancarias argentinas (Banco Nación, Mercado Pago)
+   - Mobile-First Responsive: Optimizado para uso en teléfonos donde usuarios consultan precios en tiempo real
+
+2. TYPOGRAPHY:
+   - Inter: Fuente sans-serif moderna con excelente legibilidad en números y tablas financieras, ideal para mostrar precios, tasas y cuotas
+   - JetBrains Mono: Fuente monoespaciada para datos numéricos críticos (precios ARS/USD, tasas de interés, totales de préstamos) garantizando alineación perfecta en tablas comparativas
+
+3. COLOR SYSTEM:
+   - Brand Primary (Blue H:220): Azul financiero argentino inspirado en Mercado Libre y bancos tradicionales, transmite confianza y profesionalismo
+   - --brand mapea a --primary para botones de cálculo y acciones principales
+   - --accent (H:200): Cyan para destacar mejores ofertas y tasas más bajas
+   - Success (H:150): Verde para indicar ahorros, mejores opciones de financiamiento
+   - Warning (H:45): Amarillo/naranja para tasas de interés altas o alertas de costos
+   - Destructive (H:10): Rojo para tasas excesivas o productos fuera de presupuesto
+   - Chart colors: Paleta de 5 colores para gráficos comparativos de bancos y evolución de precios
+
+4. USAGE GUIDE:
+   - Layout: Dashboard full-width con sidebar para categorías de MercadoLibre, área principal para calculadoras y resultados
+   - Cards: Usar card con border sutil para cada producto, banco o resultado de cálculo
+   - Data Display: Aplicar font-mono a todos los precios, tasas y totales para consistencia visual
+   - Interactive Elements: --ring en azul para focus states en inputs de montos y plazos
+   - Backgrounds: --background con leve tinte azul (L:0.97) para mantener identidad solicitada sin sacrificar legibilidad
+   - Contrast: Asegurar WCAG AA en tablas de comparación de tasas donde usuarios toman decisiones financieras críticas
+==========================================================================
+*/
+
+:root {
+  /* Typography */
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: JetBrains Mono, 'Courier New', monospace;
+  
+  /* Radius */
+  --radius: 0.5rem;
+
+  /* Core UI Tokens */
+  --background: oklch(0.97 0.008 220);
+  --foreground: oklch(0.15 0.02 220);
+  --card: oklch(0.99 0.005 220);
+  --card-foreground: oklch(0.15 0.02 220);
+  --popover: oklch(0.99 0.005 220);
+  --popover-foreground: oklch(0.15 0.02 220);
+  --primary: oklch(0.45 0.18 220);
+  --primary-foreground: oklch(0.98 0.005 220);
+  --secondary: oklch(0.92 0.015 220);
+  --secondary-foreground: oklch(0.20 0.02 220);
+  --muted: oklch(0.94 0.01 220);
+  --muted-foreground: oklch(0.48 0.02 220);
+  --accent: oklch(0.50 0.15 200);
+  --accent-foreground: oklch(0.98 0.005 200);
+  --destructive: oklch(0.55 0.22 10);
+  --destructive-foreground: oklch(0.98 0.005 10);
+  --border: oklch(0.88 0.015 220);
+  --input: oklch(0.88 0.015 220);
+  --ring: oklch(0.45 0.18 220);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.50 0.18 220);
+  --chart-2: oklch(0.55 0.20 150);
+  --chart-3: oklch(0.60 0.18 45);
+  --chart-4: oklch(0.52 0.16 280);
+  --chart-5: oklch(0.58 0.19 10);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.96 0.01 220);
+  --sidebar-foreground: oklch(0.25 0.02 220);
+  --sidebar-primary: oklch(0.45 0.18 220);
+  --sidebar-primary-foreground: oklch(0.98 0.005 220);
+  --sidebar-accent: oklch(0.50 0.15 200);
+  --sidebar-accent-foreground: oklch(0.98 0.005 200);
+  --sidebar-border: oklch(0.90 0.012 220);
+  --sidebar-ring: oklch(0.45 0.18 220);
+}
+
+.dark {
+  --background: oklch(0.12 0.025 220);
+  --foreground: oklch(0.92 0.01 220);
+  --card: oklch(0.15 0.028 220);
+  --card-foreground: oklch(0.92 0.01 220);
+  --popover: oklch(0.14 0.028 220);
+  --popover-foreground: oklch(0.92 0.01 220);
+  --primary: oklch(0.58 0.20 220);
+  --primary-foreground: oklch(0.12 0.025 220);
+  --secondary: oklch(0.22 0.035 220);
+  --secondary-foreground: oklch(0.88 0.01 220);
+  --muted: oklch(0.20 0.03 220);
+  --muted-foreground: oklch(0.62 0.015 220);
+  --accent: oklch(0.62 0.18 200);
+  --accent-foreground: oklch(0.12 0.025 200);
+  --destructive: oklch(0.60 0.24 10);
+  --destructive-foreground: oklch(0.95 0.008 10);
+  --border: oklch(0.25 0.035 220);
+  --input: oklch(0.25 0.035 220);
+  --ring: oklch(0.58 0.20 220);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.60 0.20 220);
+  --chart-2: oklch(0.62 0.22 150);
+  --chart-3: oklch(0.65 0.20 45);
+  --chart-4: oklch(0.58 0.18 280);
+  --chart-5: oklch(0.63 0.21 10);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.10 0.028 220);
+  --sidebar-foreground: oklch(0.85 0.012 220);
+  --sidebar-primary: oklch(0.58 0.20 220);
+  --sidebar-primary-foreground: oklch(0.12 0.025 220);
+  --sidebar-accent: oklch(0.62 0.18 200);
+  --sidebar-accent-foreground: oklch(0.12 0.025 200);
+  --sidebar-border: oklch(0.22 0.032 220);
+  --sidebar-ring: oklch(0.58 0.20 220);
+}
+
+@theme inline {
+  /* Shadcn Core Mapping */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts Mapping */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar Mapping */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Radius */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans min-h-screen;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  code, pre {
+    @apply font-mono;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-primary;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/40;
+  }
+}

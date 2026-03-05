@@ -49,7 +49,7 @@ export default function About() {
     {
       name: "DolarApi",
       description: "Cotización del dólar oficial y blue actualizada cada 10 minutos",
-      url: "https://api.bluelytics.com.ar/v2/latest"
+      url: "https://dolarapi.com/v1/dolares/blue"
     },
     {
       name: "Bancos Argentinos",

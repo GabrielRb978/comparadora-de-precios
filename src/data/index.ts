@@ -322,6 +322,6 @@ export const EXCHANGE_API_CONFIG = {
   updateIntervalMs: 600000,
   fallbackRate: {
     buy: 1450,
-    sell: 1500,
+    sell: 1400,
   },
 };

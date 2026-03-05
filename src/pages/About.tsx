@@ -49,7 +49,7 @@ export default function About() {
     {
       name: "DolarApi",
       description: "Cotización del dólar oficial y blue actualizada cada 10 minutos",
-      url: "https://dolarapi.com/v1/dolares/blue"
+      url: "https://dolarapi.com/v1/dolares/oficial"
     },
     {
       name: "Bancos Argentinos",

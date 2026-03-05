@@ -29,7 +29,7 @@ export const MOCK_PRODUCTS: Product[] = [
     name: 'MacBook Air M3 13" 256GB',
     category: 'electronics',
     minPrice: 2000000,
-    avgPrice: 2,
+    avgPrice: 2500000,
     maxPrice: 3050000,
     imageUrl: IMAGES.PRODUCTOS_SHOPPING_3,
     mercadoLibreUrl: 'https://listado.mercadolibre.com.ar/computacion/macbook-air-m3-13%22-256gb_NoIndex_True_SHIPPING*ORIGIN_10215068?sb=all_mercadolibre#applied_filter_id%3DSHIPPING_ORIGIN_LOCAL_HIGHLIGHTED%26applied_filter_name%3DOrigen+del+env%C3%ADo%26applied_filter_order%3D4%26applied_value_id%3D10215068%26applied_value_name%3DLocal%26applied_value_order%3D1%26applied_value_results%3D116%26is_custom%3Dfalse',

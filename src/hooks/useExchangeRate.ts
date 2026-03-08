@@ -20,9 +20,9 @@ export const useExchangeRate = () => {
       const data = await response.json();
 
       const rate: ExchangeRate = {
-        buy: data.compra || 0,
-        sell: data.venta || 0,
-        timestamp: new Date(data.fechaActualizacion || Date.now()),
+        buy: data.oficial?.value_buy || 0,
+        sell: data.oficial?.value_sell || 0,
+        timestamp: new Date(data.last_update || Date.now()),
       };
 
       setExchangeRate(rate);
